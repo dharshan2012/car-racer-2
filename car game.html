@@ -1,0 +1,43 @@
+<!-- server/public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Velocity Duel — Online 2P Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <h1>Velocity Duel</h1>
+
+    <div id="lobby">
+      <button id="btnCreate">Create Room</button>
+      <input id="joinInput" placeholder="Enter room code" maxlength="6" />
+      <button id="btnJoin">Join Room</button>
+
+      <div id="roomInfo" class="hidden">
+        Room: <span id="roomCode"></span>
+        <div id="status">Waiting for opponent...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div id="hud">
+      <div id="score">P1: 0 | P2: 0</div>
+      <div id="controls">P1: WASD | P2: Arrows</div>
+    </div>
+
+    <div id="track">
+      <div id="player1" class="car">1</div>
+      <div id="player2" class="car">2</div>
+      <div id="finish">🏁</div>
+    </div>
+
+    <div id="message" class="hidden"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
